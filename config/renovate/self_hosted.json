@@ -9,6 +9,7 @@
     "GOTOOLCHAIN": "auto",
     "DNF_VAR_SSL_CLIENT_CERT": "/workspace/shared-data/rpm-certs/cert.pem",
     "DNF_VAR_SSL_CLIENT_KEY": "/workspace/shared-data/rpm-certs/key.pem",
+    "RPM_LOCKFILE_PROTOTYPE_DNF_CACHE": "/tmp/rpm-lockfile-prototype-cache",
     "UV_NO_CACHE": "true"
   },
   "repositoryCache": "disabled",
