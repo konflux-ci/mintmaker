@@ -31,6 +31,11 @@ func newTestComponent(name, gitURL string, versions []konfluxv1alpha1.ComponentV
 	}
 }
 
+func withGitProvider(comp *konfluxv1alpha1.Component, provider string) *konfluxv1alpha1.Component {
+	comp.Annotations[mmconst.GitProviderAnnotation] = provider
+	return comp
+}
+
 func TestNewGitComponent(t *testing.T) {
 	ctx := context.Background()
 	githubAppSecret := &corev1.Secret{
@@ -89,6 +94,65 @@ func TestNewGitComponent(t *testing.T) {
 			wantPlatform:   "gitlab",
 			wantHost:       "gitlab.com",
 			wantRepository: "owner/repo",
+		},
+		{
+			name: "self-hosted gitlab with git-provider annotation",
+			comp: withGitProvider(newTestComponent("gl-self-hosted", "https://git.example.com/owner/repo.git", []konfluxv1alpha1.ComponentVersion{
+				{Name: "default", Revision: "main"},
+			}), "gitlab"),
+			wantPlatform:   "gitlab",
+			wantHost:       "git.example.com",
+			wantRepository: "owner/repo",
+		},
+		{
+			name: "self-hosted gitea with git-provider annotation is forgejo",
+			comp: withGitProvider(newTestComponent("gitea-comp", "https://git.example.com/owner/repo.git", []konfluxv1alpha1.ComponentVersion{
+				{Name: "default", Revision: "main"},
+			}), "gitea"),
+			wantPlatform:   "forgejo",
+			wantHost:       "git.example.com",
+			wantRepository: "owner/repo",
+		},
+		{
+			name: "git-provider annotation takes precedence over the hostname",
+			comp: withGitProvider(newTestComponent("forgejo-on-gitlab-host", "https://gitlab.example.com/owner/repo.git", []konfluxv1alpha1.ComponentVersion{
+				{Name: "default", Revision: "main"},
+			}), "forgejo"),
+			wantPlatform:   "forgejo",
+			wantHost:       "gitlab.example.com",
+			wantRepository: "owner/repo",
+		},
+		{
+			name: "github git-provider annotation does not select github on a neutral hostname",
+			comp: withGitProvider(newTestComponent("gh-annotated-self-hosted", "https://git.example.com/owner/repo.git", []konfluxv1alpha1.ComponentVersion{
+				{Name: "default", Revision: "main"},
+			}), "github"),
+			objects:     []client.Object{githubAppSecret},
+			expectError: true,
+		},
+		{
+			name: "github git-provider annotation keeps the hostname detection",
+			comp: withGitProvider(newTestComponent("gh-annotated", "https://github.com/owner/repo.git", []konfluxv1alpha1.ComponentVersion{
+				{Name: "default", Revision: "main"},
+			}), "github"),
+			objects:        []client.Object{githubAppSecret},
+			wantPlatform:   "github",
+			wantHost:       "github.com",
+			wantRepository: "owner/repo",
+		},
+		{
+			name: "unsupported git-provider annotation value returns error",
+			comp: withGitProvider(newTestComponent("bitbucket-annotated", "https://git.example.com/owner/repo.git", []konfluxv1alpha1.ComponentVersion{
+				{Name: "default", Revision: "main"},
+			}), "bitbucket"),
+			expectError: true,
+		},
+		{
+			name: "unsupported git-provider annotation value is not ignored on a known hostname",
+			comp: withGitProvider(newTestComponent("bad-annotation-on-gitlab-host", "https://gitlab.com/owner/repo.git", []konfluxv1alpha1.ComponentVersion{
+				{Name: "default", Revision: "main"},
+			}), "GitLab"),
+			expectError: true,
 		},
 		{
 			name: "forgejo component",

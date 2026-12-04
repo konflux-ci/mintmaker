@@ -67,7 +67,7 @@ Reacts to Kubernetes **Events** related to failed Renovate pods. Can patch Pipel
 | `GetRenovateConfig`   | Merged Renovate JSON for the run               |
 | `GetRPMActivationKey` | RPM lockfile workflow support where applicable |
 
-**Factory**: `NewGitComponent` selects implementation from git URL host:
+**Factory**: `NewGitComponent` selects implementation from the git URL host, or from the `git-provider` annotation of the Component for self-hosted GitLab and Forgejo:
 
 | Platform  | Implementation                                               | Auth summary                                                     |
 | --------- | ------------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -75,7 +75,7 @@ Reacts to Kubernetes **Events** related to failed Renovate pods. Can patch Pipel
 | `gitlab`  | [internal/component/gitlab](../internal/component/gitlab/)   | BasicAuth secrets in component namespace (App Studio SCM labels) |
 | `forgejo` | [internal/component/forgejo](../internal/component/forgejo/) | Token from namespace secrets                                     |
 
-Platform detection: [internal/utils/utils.go](../internal/utils/utils.go) (`GetGitPlatform`).
+Platform detection: `getGitPlatform` in [internal/component/component.go](../internal/component/component.go). The `git-provider` annotation (same annotation and values as build-service) selects `gitlab` or `forgejo` (`gitea` is treated as `forgejo`) for self-hosted instances whose hostname contains none of `gitlab` or `forge`; an unsupported value is an error. `github` in the annotation does not override the hostname: the GitHub implementation uses installation tokens of the Konflux GitHub App on github.com. Otherwise the platform comes from the hostname: [internal/utils/utils.go](../internal/utils/utils.go) (`GetGitPlatform`).
 
 ## Tekton integration
 
