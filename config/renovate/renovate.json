@@ -200,7 +200,7 @@
   "rpm-lockfile": {
     "lockFileMaintenance": {
       "enabled": true,
-      "schedule": ["* 0-4 * * *"]
+      "schedule": ["* 22-23,0-4 * * *"]
     }
   },
   "lockFileMaintenance": {
@@ -209,7 +209,7 @@
     "rebaseWhen": "behind-base-branch",
     "branchTopic": "lock-file-maintenance",
     "schedule": [
-      "* 0-4 * * *"
+      "* 22-23,0-4 * * *"
     ]
   },
   "git-submodules": {
