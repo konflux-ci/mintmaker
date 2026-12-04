@@ -47,9 +47,13 @@ func TestNewComponent(t *testing.T) {
 			wantPlatform:   "forgejo",
 		},
 		{
-			name:        "unsupported platform",
-			gitURL:      "https://bitbucket.org/org/repo.git",
-			expectError: true,
+			// The platform is chosen by NewGitComponent; the hostname does not matter here
+			name:           "self-hosted URL without the platform in the hostname",
+			gitURL:         "https://git.example.com/org/repo.git",
+			versions:       []string{"main"},
+			wantHost:       "git.example.com",
+			wantRepository: "org/repo",
+			wantPlatform:   "forgejo",
 		},
 	}
 
