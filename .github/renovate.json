@@ -42,10 +42,11 @@
     "packageRules": [
       {
         "matchDatasources": ["go"],
+        "matchUpdateTypes": ["minor", "patch", "digest"],
         "enabled": true,
-        "groupName": "Go updates",
+        "groupName": "Go updates (minor)",
         "group": {
-          "branchTopic": "go-updates",
+          "branchTopic": "go-updates-minor",
           "commitMessageTopic": "go packages"
         }
       }
