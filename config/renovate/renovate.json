@@ -150,7 +150,7 @@
       }
     ],
     "schedule": [
-      "* * * * 6"
+      "* * * * *"
     ],
     "postUpgradeTasks": {
       "commands": [
