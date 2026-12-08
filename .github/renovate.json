@@ -47,7 +47,7 @@
         "groupName": "Go updates (minor)",
         "group": {
           "branchTopic": "go-updates-minor",
-          "commitMessageTopic": "go packages"
+          "commitMessageTopic": "go packages (minor)"
         }
       }
     ]
