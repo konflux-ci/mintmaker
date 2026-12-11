@@ -66,6 +66,12 @@ const (
 	// Remove when we stop supporting the old Component CRD.
 	MintMakerOldCRDAnnotation = "mintmaker.konflux-ci.dev/old-crd"
 
+	// Git provider of the Component's repository, same annotation and values as
+	// build-service. MintMaker uses "gitlab", "forgejo" and "gitea" (treated as
+	// "forgejo") for self-hosted instances whose hostname does not reveal the
+	// provider; "github" is accepted but the platform still comes from the hostname.
+	GitProviderAnnotation = "git-provider"
+
 	InternalSecretLabelLegacy = "appstudio.redhat.com/internal" //nolint:gosec // label name, not a credential
 	InternalSecretLabel       = "konflux-ci.dev/internal"       //nolint:gosec // label name, not a credential
 

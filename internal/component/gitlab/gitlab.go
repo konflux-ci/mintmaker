@@ -49,10 +49,8 @@ type Repository struct {
 
 func NewComponent(ctx context.Context, comp *konfluxv1alpha1.Component, client client.Client, giturl string, versions []string) (*Component, error) {
 	// TODO: a helper to validate and parse the git url
-	platform, err := utils.GetGitPlatform(giturl)
-	if err != nil {
-		return nil, err
-	}
+	// The platform is chosen by NewGitComponent (git-provider annotation or
+	// hostname), not detected again here from the URL.
 	host, err := utils.GetGitHost(giturl)
 	if err != nil {
 		return nil, err
@@ -67,7 +65,7 @@ func NewComponent(ctx context.Context, comp *konfluxv1alpha1.Component, client c
 			Name:          comp.Name,
 			Namespace:     comp.Namespace,
 			Application:   comp.Annotations[mmconst.MintMakerConvertedApplicationAnnotation],
-			Platform:      platform,
+			Platform:      "gitlab",
 			Host:          host,
 			GitURL:        giturl,
 			Repository:    repository,
