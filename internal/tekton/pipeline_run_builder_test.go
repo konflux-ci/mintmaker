@@ -495,6 +495,17 @@ var _ = Describe("PipelineRun builder", func() {
 		})
 	})
 
+	When("prepare-rpm-cert step is created", func() {
+		It("should set OnError to continue so renovate still runs if it fails", func() {
+			builder := NewPipelineRunBuilder("testPrefix", "testNamespace")
+			task := builder.pipelineRun.Spec.PipelineSpec.Tasks[0]
+			steps := task.TaskSpec.Steps
+
+			Expect(steps[1].Name).To(Equal("prepare-rpm-cert"))
+			Expect(steps[1].OnError).To(Equal(tektonv1.Continue))
+		})
+	})
+
 	When("WithKiteIntegration method is called", func() {
 		It("should add a log-analyzer step to the build task", func() {
 			builder := NewPipelineRunBuilder("testPrefix", "testNamespace")

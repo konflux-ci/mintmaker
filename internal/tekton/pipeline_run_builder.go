@@ -163,8 +163,9 @@ func NewPipelineRunBuilder(name, namespace string) *PipelineRunBuilder {
 											},
 										},
 										{
-											Name:  "prepare-rpm-cert",
-											Image: "registry.access.redhat.com/ubi9",
+											Name:    "prepare-rpm-cert",
+											Image:   "registry.access.redhat.com/ubi9",
+											OnError: tektonv1.Continue,
 											Script: "[ ! -f \"/etc/renovate/secret/rpm-activationkey\" ] && echo 'RPM secret not found. Exiting.' && exit 0;" +
 												"echo 'Generating RPM certificate and copying it to shared workspace';" +
 												"KEY_NAME=$(cat /etc/renovate/secret/rpm-activationkey);" +
