@@ -91,10 +91,8 @@ func NewComponent(ctx context.Context, comp *konfluxv1alpha1.Component, client c
 		return nil, fmt.Errorf("failed to get GitHub APP ID and private key: %w", err)
 	}
 	// TODO: a helper to validate and parse the git url
-	platform, err := utils.GetGitPlatform(giturl)
-	if err != nil {
-		return nil, err
-	}
+	// The platform is chosen by NewGitComponent (from the hostname for GitHub),
+	// not detected again here from the URL.
 	host, err := utils.GetGitHost(giturl)
 	if err != nil {
 		return nil, err
@@ -109,7 +107,7 @@ func NewComponent(ctx context.Context, comp *konfluxv1alpha1.Component, client c
 			Name:          comp.Name,
 			Namespace:     comp.Namespace,
 			Application:   comp.Annotations[mmconst.MintMakerConvertedApplicationAnnotation],
-			Platform:      platform,
+			Platform:      "github",
 			Host:          host,
 			GitURL:        giturl,
 			Repository:    repository,

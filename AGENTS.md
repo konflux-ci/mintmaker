@@ -41,7 +41,7 @@ Run from the repository root. See `make help` for every target.
 - **RBAC**: Do not add `*` wildcards to `config/rbac/*.yaml`.
 - **Controller cache**: Watch `DependencyUpdateCheck`, `Event`, and `PipelineRun` only in the `mintmaker` namespace; do not widen that cache without an explicit design reason.
 - **Uncached API reads**: Secrets, ServiceAccounts, ConfigMaps, Pods, and Konflux `Component`s are fetched without cache — avoid broadening list calls when touching the client.
-- **Git platforms**: Add new platform in `internal/component/<platform>/` (detection: `internal/utils/utils.go`, `GetGitPlatform`). Implement all the functionality that the already supported platforms have (GitHub, GitLab, Forgejo).
+- **Git platforms**: Add new platform in `internal/component/<platform>/` (detection: `git-provider` annotation for GitLab/Forgejo in `internal/component/component.go`, else hostname in `internal/utils/utils.go`, `GetGitPlatform`). Implement all the functionality that the already supported platforms have (GitHub, GitLab, Forgejo).
 - **Renovate config**: Global rules under `config/renovate/`. These can be changed. File `.github/renovate.json` is configuration for when Renovate runs on this repo. Avoid changing this file unless instructed otherwise.
 - **Imports**: Order stdlib, external libraries, then `github.com/konflux-ci/mintmaker/...`.
 - **External libraries**: Add new external libraries only when completely necessary. Run `go mod tidy` whenever dependencies are added, removed, or upgraded. Include resulting `go.mod` and `go.sum` in the commit.

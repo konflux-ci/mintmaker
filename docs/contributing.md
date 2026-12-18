@@ -40,7 +40,7 @@ For local deployment you need cluster-admin or sufficient RBAC to install CRDs a
 
 ## Git platforms
 
-Platform detection: `internal/utils/utils.go` (`GetGitPlatform`).
+Platform detection: `internal/component/component.go` (`getGitPlatform`): the `git-provider` annotation of the Component for `gitlab` and `forgejo` (`gitea`), else the hostname (`internal/utils/utils.go`, `GetGitPlatform`); GitHub always comes from the hostname.
 
 | Platform | Package                       | Authentication                                                             |
 | -------- | ----------------------------- | -------------------------------------------------------------------------- |

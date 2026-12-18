@@ -26,6 +26,7 @@ import (
 	"github.com/konflux-ci/mintmaker/internal/component/forgejo"
 	github "github.com/konflux-ci/mintmaker/internal/component/github"
 	gitlab "github.com/konflux-ci/mintmaker/internal/component/gitlab"
+	mmconst "github.com/konflux-ci/mintmaker/internal/constant"
 	utils "github.com/konflux-ci/mintmaker/internal/utils"
 )
 
@@ -54,7 +55,7 @@ func NewGitComponent(ctx context.Context, comp *konfluxv1alpha1.Component, clien
 		return nil, err
 	}
 
-	platform, err := utils.GetGitPlatform(gitUrl)
+	platform, err := getGitPlatform(comp, gitUrl)
 	if err != nil {
 		return nil, err
 	}
@@ -80,6 +81,30 @@ func NewGitComponent(ctx context.Context, comp *konfluxv1alpha1.Component, clien
 		return c, nil
 	default:
 		return nil, fmt.Errorf("unsupported platform: %s", platform)
+	}
+}
+
+// getGitPlatform returns the git platform of the component. The git-provider
+// annotation (same annotation and values as build-service) selects "gitlab" or
+// "forgejo" ("gitea" is treated as "forgejo") for self-hosted instances whose
+// hostname contains none of "gitlab" or "forge". An unsupported value is an
+// error rather than a silent fallback to the hostname.
+//
+// "github" in the annotation does not override the hostname detection:
+// MintMaker supports GitHub only through the Konflux GitHub App on github.com,
+// so there is no self-hosted GitHub to select.
+func getGitPlatform(comp *konfluxv1alpha1.Component, gitUrl string) (string, error) {
+	provider := comp.Annotations[mmconst.GitProviderAnnotation]
+	switch provider {
+	case "", "github":
+		return utils.GetGitPlatform(gitUrl)
+	case "gitlab", "forgejo":
+		return provider, nil
+	case "gitea":
+		// Gitea is API-compatible with Forgejo
+		return "forgejo", nil
+	default:
+		return "", fmt.Errorf("unsupported %q annotation value %q on component %s", mmconst.GitProviderAnnotation, provider, comp.Name)
 	}
 }
 
