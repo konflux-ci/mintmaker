@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: konflux-ci/renovate-config-validator-action@38e7cfa587bb5f49638ee31f55850e9994ae8837 # main
+      - uses: konflux-ci/renovate-config-validator-action@73eff4ba03fd79822f793c745d2be41c7f762958 # main
         with:
           config_file: .github/renovate.json
 
@@ -21,6 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: konflux-ci/renovate-config-validator-action@38e7cfa587bb5f49638ee31f55850e9994ae8837 # main
+      - uses: konflux-ci/renovate-config-validator-action@73eff4ba03fd79822f793c745d2be41c7f762958 # main
         with:
           config_file: config/renovate/renovate.json
